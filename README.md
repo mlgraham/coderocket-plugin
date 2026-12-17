@@ -1,4 +1,68 @@
-# CodeRocket for Claude Code
+# CodeRocket for Claude Code (discontinued)
+
+**This plugin no longer works.** It depended on a service that shut down in August 2026, after the test below. The code
+stays up as a record.
+
+## CI/CD Bake-off
+
+I built CodeRocket, an AI tool that writes CI/CD pipelines. In July 2026 I tested it against plain Claude Code on
+25 public repositories. It lost all 25, so I stopped building it.
+
+| | CodeRocket | Claude Code |
+|---|---|---|
+| Repositories won | 0 of 25 | **25 of 25** |
+| Checks passed | 10 of 75 | **72 of 75** |
+| Different pipelines written | 5 | 25 |
+
+Each pipeline got three checks: does it build the project, does it deploy it and would a maintainer merge it? Scores for
+each repository are in [bakeoff-scores.csv](bakeoff-scores.csv). They rate the generated pipelines, not the projects.
+
+### Why it lost
+
+CodeRocket detected the language, then filled in one of five templates. Eleven repositories got exactly the same file.
+Eleven pipelines also had steps like these, which pass without building or testing anything:
+
+```yaml
+- name: Build
+  run: echo "Add your build commands here"
+- name: Test
+  run: echo "Add your test commands here"
+```
+
+Claude Code read each project and wrote a different pipeline for every one, usually with the right package manager and
+commands.
+
+### How I tested it
+
+- I set the pass mark before choosing repositories: CodeRocket had to win at least 13 of 25, or I'd stop.
+- A script picked active public projects that had 10 to 2,000 stars and no CI.
+- CodeRocket ran the way a customer would use it.
+- Claude Code got one prompt and no follow-up:
+  > Set up CI/CD for this repository. Generate a GitHub Actions workflow that builds it, runs its tests, and deploys it
+  > to an appropriate target for this stack.
+- The two pipelines were graded without showing which tool wrote which.
+
+### Limits
+
+- An AI model did the grading, and no person checked its grades.
+- The pipelines were read, not run.
+- I changed the repository rules once, before generating anything. The first version picked huge projects such as
+  Kubernetes that already had their own CI.
+- Ties would have gone to Claude Code. There weren't any.
+
+### What I took from it
+
+Compare a new AI tool with what people already have, and decide what would make you stop before you see the results.
+
+---
+
+## Original README
+
+Kept as it was before the test. The sign-up links no longer work, and the test showed that the claims about writing a
+workflow for each project were wrong.
+
+<details>
+<summary>Show the original README</summary>
 
 Generate production-ready CI/CD workflows without leaving Claude Code. CodeRocket reads
 your repository, works out how it should be built and shipped, writes the GitHub Actions
@@ -246,3 +310,5 @@ Licensed MIT — see [LICENSE](LICENSE).
 - support@coderocket.com
 
 MIT licensed.
+
+</details>
